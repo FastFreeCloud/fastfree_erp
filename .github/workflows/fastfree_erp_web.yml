@@ -71,7 +71,10 @@ jobs:
       - name: Build static ERP web app
         shell: bash
         working-directory: source/apps/fastfree_erp
-        run: uv run flet build web --yes --route-url-strategy hash
+        run: |
+          uv run flet build web --yes --route-url-strategy hash
+          uv run python scripts/patch_splash.py
+          uv run python scripts/verify_web_package.py
 
       - name: Stage website artifact
         shell: bash
