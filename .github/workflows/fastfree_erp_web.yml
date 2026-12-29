@@ -60,6 +60,14 @@ jobs:
           activate-environment: true
 
       # Bundled build (flet build web) embeds deps at build time.
+      # The 42 extension packages live outside src/, so they are staged
+      # into src/_vendor (copied, git-ignored) before the build packages
+      # it; main.py resolves them from there in the Pyodide runtime.
+      - name: Stage extension packages into the build
+        shell: bash
+        working-directory: source/apps/fastfree_erp
+        run: uv run python scripts/stage_extensions.py
+
       - name: Build static ERP web app
         shell: bash
         working-directory: source/apps/fastfree_erp
